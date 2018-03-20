@@ -1,1 +1,0 @@
-Site for Name Resolver API changelogs and documentation.
