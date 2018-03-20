@@ -38,3 +38,20 @@ It is recommended that the mountpoint be a directory owned by the user. Creating
 Because of the nature of FUSE systems, only the user who ran fusera will be able to read the files mounted. This can be changed by editing a config file (reference) on the machine to allow_others, but be warned that there are security implications to be considered: https://github.com/libfuse/libfuse#security-implications.
 
 Accessions can be specified through the commmand line using the `--acc` flag, or, by reference to a file with space or comma separated accessions using the `--acc-file` option. The union of these two sets of accessions is used to build the FUSE file system, with duplicates eliminated.
+
+If the you want to run fusera in the background you can do so with shell commands.
+Example:
+```
+fusera ~/tmp > output.log  2>&1 &
+[1] 12464
+disown %1
+```
+Breakdown:
+`> output.log`
+This redirects stdout to a file named output.log
+`2>&1`
+The way to redirect stderr to print with stdout so it is caught in output.log as well
+`&`
+Run this process in the background so I can continue using the shell
+`disown %1`
+This will keep fusera running even if the terminal you ran it from is closed. The %1 indicates you want to disown the first thing you started running in the background, hence the 1 in brackets that gets printed after running fusera this way: `[1] 12464`. If your terminal prints a different number in the brackets, use it instead.
