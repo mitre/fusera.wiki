@@ -56,13 +56,13 @@ fusera ~/tmp > output.log  2>&1 &
 disown %1
 ```
 Breakdown:
-`> output.log`
-This redirects stdout to a file named output.log
-`2>&1`
-The way to redirect stderr to print with stdout so it is caught in output.log as well
-`&`
-Run this process in the background so I can continue using the shell
-`disown %1`
+`> output.log`  
+This redirects stdout to a file named output.log. If you don't want the output, use `> /dev/null` instead.
+`2>&1`  
+The way to redirect stderr to print with stdout so it is caught in output.log (or /dev/null) as well.
+`&`  
+Run this process in the background so I can continue using the shell.
+`disown %1`  
 This will keep fusera running even if the terminal you ran it from is closed. The %1 indicates you want to disown the first thing you started running in the background, hence the 1 in brackets that gets printed after running fusera this way: `[1] 12464`. If your terminal prints a different number in the brackets, use it instead.
 
 Using fusera's unmount command on the folder fusera is mounted to will kill the process, as long as nothing is using the file system at that time.
