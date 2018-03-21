@@ -5,29 +5,41 @@ NAME:
    fusera - A FUSE interface to the NCBI Sequence Read Archive (SRA)
 
 USAGE:
-   fusera [global options] mountpoint
+   fusera <command> [<flags>] mountpoint
    
 VERSION:
    0.0.-beta
    
-GLOBAL OPTIONS:
-   --ngc value       path to an ngc file that contains authentication info. [$DBGAP_CREDENTIALS, $FUSERA_NGCFILE, $FUSERA_CREDENTIALS]
-   --acc value       comma separated list of SRR#s that are to be mounted. [$DBGAP_ACC, $FUSERA_ACC]
-   --acc-file value  path to file with comma or space separated list of SRR#s that are to be mounted. [$DBGAP_ACCFILE, $FUSERA_ACCFILE]
-   --loc value       preferred region. [$DBGAP_LOC, $FUSERA_LOC]
-   
+COMMANDS:
+  mount, m  to mount a folder
+
+    FLAGS:
+      --ngc value       path to file that authenticates access [$DBGAP_CREDENTIALS]
+      --acc value       comma separated list of accessions [$DBGAP_ACC]
+      --acc-file value  path to a cart file, listing accession numbers [$DBGAP_ACCFILE]
+      --loc value       preferred region [$DBGAP_LOC]
+      --debug           Enable debugging output.
+
+  unmount, u  to unmount a folder
+
+    FLAGS:
+      --debug  Enable debugging output.
+
 MISC OPTIONS:
    --help, -h     Print this help text and exit successfully.
-   --debug        Enable debugging output.
    --version, -v  print the version
 ```
 
 A simple run of Fusera:
 ```ShellSession
-$ fusera --ngc [path/to/ngcfile] --acc [comma separated list of SRR#s] --loc [s3.us-east-1|gs.US] <mountpoint>
+$ fusera mount --ngc [path/to/ngcfile] --acc [comma separated list of SRR#s] --loc [s3.us-east-1|gs.US] <mountpoint>
 ```
 
 All of these flags also have equivalent environment variables ($DBGAP_CREDENTIALS, $DBGAP_ACC, $DBGAP_LOC, etc), which might be more handy when attempting to automate the use of fusera over multiple machines or reduce redundancy if you find yourself consistently invoking fusera with the same flags.
+Using all the environment variables, a call to fusera could look like so:
+```
+$ fusera mount ~/studies
+```
 
 If and only if you are running `fusera` or `sracp` on an AWS instance, both of these tools can resolve the location flag for you. If this flag is left off of either of these tools and you are not on an AWS instance, prepare for a long wait for a timeout and then a disappointing error informing you that you forgot the location flag.
 
