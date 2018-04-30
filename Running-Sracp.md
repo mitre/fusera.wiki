@@ -11,13 +11,15 @@ VERSION:
    0.0.-beta
    
 GLOBAL OPTIONS:
-   --ngc value       path to an ngc file that contains authentication info. [$DBGAP_CREDENTIALS, $SRACP_NGCFILE, $SRACP_CREDENTIALS]
-   --acc value       comma separated list of SRR#s that are to be copied. [$DBGAP_ACC, $SRACP_ACC]
-   --acc-file value  path to file with comma or space separated list of SRR#s that are to be copied. [$DBGAP_ACCFILE, $SRACP_ACCFILE]
-   --loc value       preferred region. [$DBGAP_LOC, $SRACP_LOC]
+   --ngc value                       path to an ngc file that contains authentication info. [$DBGAP_CREDENTIALS]
+   --acc value                       comma separated list of SRR#s that are to be mounted. [$DBGAP_ACC]
+   --only value, --file-types value  comma separated list of file types to copy. [$DBGAP_ONLY]
+   --acc-file value                  path to file with comma or space separated list of SRR#s that are to be mounted. [$DBGAP_ACCFILE]
+   --loc value                       preferred region. [$DBGAP_LOC]
+   --endpoint value                  Change the endpoint sracp uses to communicate with NIH API. Only to be used for advanced purposes. [$DBGAP_ENDPOINT]
    
 MISC OPTIONS:
    --help, -h     Print this help text and exit successfully.
-   --debug        Enable debugging output.
+   --debug        Enable debugging output. [$SRACP_DEBUG]
    --version, -v  print the version
    ```
