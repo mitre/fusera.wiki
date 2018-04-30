@@ -14,16 +14,19 @@ COMMANDS:
   mount, m  to mount a folder
 
     FLAGS:
-      --ngc value       path to file that authenticates access [$DBGAP_CREDENTIALS]
-      --acc value       comma separated list of accessions [$DBGAP_ACC]
-      --acc-file value  path to a cart file, listing accession numbers [$DBGAP_ACCFILE]
-      --loc value       preferred region [$DBGAP_LOC]
-      --debug           Enable debugging output.
+      --ngc value        path to file that authenticates access [$DBGAP_CREDENTIALS]
+      --acc value        comma separated list of accessions [$DBGAP_ACC]
+      --acc-file value   path to a cart file, listing accession numbers [$DBGAP_ACCFILE]
+      --loc value        preferred region [$DBGAP_LOC]
+      --debug            Enable debugging output. [$FUSERA_DEBUG]
+      --endpoint value   Change the endpoint fusera uses to communicate with NIH API. Only to be used for advanced purposes. [$DBGAP_ENDPOINT]
+      --aws-batch value  Adjust the amount of accessions fusera puts in one request to the Name Resolver API when using an aws location. Only to be used for advanced purposes. (default: 0) [$DBGAP_AWSBATCH]
+      --gcp-batch value  Adjust the amount of accessions fusera puts in one request to the Name Resolver API when using a gcp location. Only to be used for advanced purposes. (default: 0) [$DBGAP_GCPBATCH]
 
   unmount, u  to unmount a folder
 
     FLAGS:
-      --debug  Enable debugging output.
+      --debug  Enable debugging output. [$FUSERA_DEBUG]
 
 MISC OPTIONS:
    --help, -h     Print this help text and exit successfully.
@@ -40,11 +43,13 @@ Tips and Tricks
 
 ##### Shortening the call length
 
-All of these flags also have equivalent environment variables ($DBGAP_CREDENTIALS, $DBGAP_ACC, $DBGAP_LOC, etc), which might be more handy when attempting to automate the use of fusera over multiple machines or reduce redundancy if you find yourself consistently invoking fusera with the same flags.
+All of these flags have equivalent environment variables ($DBGAP_CREDENTIALS, $DBGAP_ACC, $DBGAP_LOC, etc), which might be more handy when attempting to automate the use of fusera over multiple machines or reduce redundancy if you find yourself consistently invoking fusera with the same flags.
 Using all the environment variables, a call to fusera could look like so:
 ```
 $ fusera mount ~/studies
 ```
+
+Another way to ease the use of fusera is through using it on a compute instance on either AWS or GCP. When fusera is not given a location through the flag or environment variable, it will attempt to utilize known ways of resolving where fusera is running with respect to that cloud platform and will use the location it finds. 
 
 ##### Running fusera in the background
 
@@ -66,10 +71,6 @@ Run this process in the background so I can continue using the shell.
 This will keep fusera running even if the terminal you ran it from is closed. The %1 indicates you want to disown the first thing you started running in the background, hence the 1 in brackets that gets printed after running fusera this way: `[1] 12464`. If your terminal prints a different number in the brackets, use it instead.
 
 Using fusera's unmount command on the folder fusera is mounted to will kill the process, as long as nothing is using the file system at that time.
-
-##### Ugh... location is annoying
-
-If and only if you are running `fusera` or `sracp` on an AWS instance, both of these tools can resolve the location flag for you. If this flag is left off of either of these tools and you are not on an AWS instance, prepare for a long wait for a timeout and then a disappointing error informing you that you forgot the location flag.
 
 Advice
 ---
