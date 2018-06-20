@@ -19,7 +19,7 @@ Flags:
 Use "fusera [command] --help" for more information about a command.
 ```
 
-The 'mount' command builds a filesystem presenting the files associated with a collection of SRA accession numbers.
+The 'mount' command builds a filesystem presenting the files associated with a collection of SRA accession numbers. The 'unmount' command tears down a fusera-created filesystem, and terminates the associated fusera invocation. 
 ```
 $ fusera help mount
 Mount a running instance of Fusera to a folder.
@@ -54,7 +54,7 @@ A simple run of Fusera:
 ```ShellSession
 $ fusera mount --ngc ~/file.ngc --accession "SRR123,SRR456" --location s3.us-east-1 ~/studies
 ```
-NOTE: Fusera needs to continue running in order to operate. So this command will not "end" and bring a terminal prompt back up until fusera is quit (`CTRL-C`) or unmounted from another terminal command in another shell (like with `fusera unmount ~/studies`). There is a way, described below in the tips and tricks, to run fusera in the background which allows one to keep using the terminal session used to invoke fusera.
+NOTE: Fusera needs to continue running in order to operate. So this command will not "end" and bring a terminal prompt back up until fusera is quit (`CTRL-C`) or unmounted from another terminal command in another shell (like with `fusera unmount ~/studies`). fusera can be run in the background, as described below.
 
 Tips and Tricks
 ---
