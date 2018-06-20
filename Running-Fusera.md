@@ -83,7 +83,7 @@ This redirects stdout to a file named output.log. If you don't want the output, 
 `2>&1`  
 The way to redirect stderr to print with stdout so it is caught in output.log (or /dev/null) as well.  
 `&`  
-Run this process in the background so I can continue using the shell.  
+Run this process in the background so you can continue using the shell.  
 `[1] 12464`  
 This is an example of the printout that will appear after entering the whole command. The numbers outside the brackets will most likely be different than this example, but it doesn't matter. What this information means is that this is the first ([1]) command started in the background from this terminal and its process id is 12464. Again, this doesn't matter except now one knows what to pass to the `disown` command described below.  
 `disown %1`  
