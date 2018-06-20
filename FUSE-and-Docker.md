@@ -1,6 +1,6 @@
 ### Users and FUSE
 
-Because of the nature of FUSE systems, only the user who starts a FUSE program will be able to read the files mounted. This can be changed by editing a config file (reference) on the machine to allow_others, but be warned that there are security implications to be considered: https://github.com/libfuse/libfuse#security-implications. Generally we don't recommend this option. It is best to create a user one intends on using to mount _fusera_ and to invoke the tools that will interact with _fusera_. This avoids this issue.
+Because of the nature of FUSE systems, only the user who starts a FUSE program will be able to read the files mounted. This can be changed by editing a config file (reference) on the machine to allow_others, but be warned that there are [implications](https://github.com/libfuse/libfuse#security-implications) to be considered. Generally we don't recommend this option. It is best to create a user one intends on using to mount _fusera_ and to invoke the tools that will interact with _fusera_. This avoids this issue.
 
 ### But what about using Docker containers which run as different users?
 
