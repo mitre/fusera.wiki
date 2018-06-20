@@ -54,24 +54,23 @@ A simple run of Fusera:
 ```ShellSession
 $ fusera mount --ngc ~/file.ngc --accession "SRR123,SRR456" --location s3.us-east-1 ~/studies
 ```
-NOTE: Fusera needs to continue running in order to operate. So this command will not "end" and bring a terminal prompt back up until fusera is quit (`CTRL-C`) or unmounted from another terminal command in another shell (like with `fusera unmount ~/studies`). fusera can be run in the background, as described below.
+NOTE: _fusera_ needs to continue running in order to operate. So this command will not "end" and bring a terminal prompt back up until fusera is quit (`CTRL-C`) or unmounted from another terminal command in another shell (using `fusera unmount ~/studies`). fusera can be run in the background, as described below.
 
 Tips and Tricks
 ---
 
 ##### Shortening the call length
 
-All of these flags have equivalent environment variables ($DBGAP_NGC, $DBGAP_ACCESSION, $DBGAP_LOCATION, etc), which might be more handy when attempting to automate the use of fusera over multiple machines or reduce redundancy if you find yourself consistently invoking fusera with the same flags.
-Using all the environment variables, a call to fusera could look like so:
+For ease of use, all command-line flags have equivalent environment variables ($DBGAP_NGC, $DBGAP_ACCESSION, $DBGAP_LOCATION, etc).  Using the environment variables, a call to _fusera_ could look like so:
 ```
 $ fusera mount ~/studies
 ```
 
-Another way to ease the use of fusera is through using it on a compute instance on either AWS or GCP. When fusera is not given a location through the flag or environment variable, it will attempt to utilize known ways of resolving where fusera is running with respect to that cloud platform and will use the location it finds. 
+Another way to ease the use of _fusera_ is through using it on a compute instance on either AWS or GCP. When _fusera_ is not given a location through the flag or environment variable, it will attempt to utilize known ways of resolving where _fusera_ is running with respect to that cloud platform and will use the location it finds. 
 
-##### Running fusera in the background
+##### Running _fusera_ in the background
 
-If the you want to run fusera in the background you can do so with shell commands.
+If you want to run _fusera_ in the background you can do so with shell commands.
 Example:
 ```
 $ fusera mount ~/tmp > output.log  2>&1 &
@@ -88,9 +87,9 @@ Run this process in the background so I can continue using the shell.
 `[1] 12464`  
 This is an example of the printout that will appear after entering the whole command. The numbers outside the brackets will most likely be different than this example, but it doesn't matter. What this information means is that this is the first ([1]) command started in the background from this terminal and its process id is 12464. Again, this doesn't matter except now one knows what to pass to the `disown` command described below.  
 `disown %1`  
-This will keep fusera running even if the terminal is closed. This example passes `%1` because a `1` was in the brackets of the output after executing the fusera command above. If a different number is displayed for one while attempting this, that number should be used instead.  
+This will keep _fusera_ running even if the terminal is closed. This example passes `%1` because a `1` was in the brackets of the output after executing the fusera command above. If a different number is displayed for one while attempting this, that number should be used instead.  
 
-Using fusera's unmount command on the folder fusera is mounted to will kill the process, as long as nothing is using the file system at that time.  
+Using fusera's unmount command on the folder _fusera_ is mounted to will kill the process, as long as nothing is using the file system at that time.  
 
 Advice
 ---
@@ -99,4 +98,4 @@ The `<mountpoint>` must be an existing, empty directory, to which the user has r
 
 It is recommended that the mountpoint be a directory owned by the user. Creating the mountpoint in system directories such as `/mnt`, `/dev`, and `/tmp` have special uses in unix systems and should be avoided.
 
-Because of the nature of FUSE systems, only the user who ran fusera will be able to read the files mounted. This can be changed by editing a config file (reference) on the machine to `allow_others`, but be warned that there are security implications to be considered: https://github.com/libfuse/libfuse#security-implications.
+Because of the nature of FUSE systems, only the user who ran _fusera_ will be able to read the files mounted. This can be changed by editing a config file (reference) on the machine to `allow_others`, but be warned that there are security implications to be considered: https://github.com/libfuse/libfuse#security-implications.
