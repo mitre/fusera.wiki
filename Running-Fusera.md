@@ -19,7 +19,7 @@ Flags:
 Use "fusera [command] --help" for more information about a command.
 ```
 
-Reading the help makes it apparent that there's a mount command we should look into:
+The 'mount' command builds a filesystem presenting the files associated with a collection of SRA accession numbers.
 ```
 $ fusera help mount
 Mount a running instance of Fusera to a folder.
