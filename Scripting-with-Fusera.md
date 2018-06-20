@@ -20,4 +20,4 @@ echo $_mntpnt" initialized!"
 exit
 ```
 ## `error.log` files
-The other type of "interface" files fusera utilizes are . These files show up when there is an error with an accession and appear under that accession's folder. These errors can relate to only one file under the accession, all the files, or to an issue with the whole accession. A user can manually read these files, but scripts could also be written to recognize these error files in order to skip that accession and could even record the errors in the error files for quite a clean report showing which accessions were not processed and why.
+fusera creates error.log files within the folder corresponding to an accession when an error occurs.  These files can relate to one or more of the files associated with the accession, or relate to an issue associated with the accession itself. These files can be read by a user to figure out what has gone wrong, but can also be read by scripts in order to skip or report on problematic accessions and files.  
