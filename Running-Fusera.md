@@ -49,6 +49,8 @@ Flags:
 Global Flags:
   -d, --debug   Enable debug output.
 ```
+Most of the options and environment variables are intended for advanced users and debugging.
+The only options intended for regular use by users are for passing the ngc file and specifying the list of accessions.
 
 A simple run of Fusera:
 ```ShellSession
