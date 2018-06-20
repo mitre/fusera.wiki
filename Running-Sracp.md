@@ -29,3 +29,6 @@ Flags:
 
 Use "sracp [command] --help" for more information about a command.
    ```
+
+Most of the options and environment variables are intended for advanced users and debugging.
+The only options intended for regular use by users are for passing the ngc file and specifying the list of accessions.
