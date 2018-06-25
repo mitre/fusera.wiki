@@ -5,3 +5,14 @@ Because of the nature of FUSE systems, only the user who starts a FUSE program w
 ### But what about using Docker containers which run as different users?
 
 If a user desires to run tools inside a docker container on files inside fusera's file system, they still both need to be operating as the same user. This is best done by doing everything from inside the docker container.
+
+### Fusera Docker Images
+
+Fusera has its first docker image on Docker Cloud! You can find it [here](https://cloud.docker.com/swarm/fusera/repository/docker/fusera/fusera/general).  
+
+Since fusera needs access to the FUSE device and docker containers provide no access to any such device by default, the incantation to get everything running can be a lot to take in:
+`docker run --rm -it --cap-add SYS_ADMIN --device /dev/fuse fusera`
+
+##### Breakdown
+
+A typical call to start a docker container is `docker run --rm -it fusera`. The `--cap-add SYS_ADMIN` provides permissions the container needs in order to use the FUSE device. The `--device /dev/fuse` adds the host's FUSE device to the container.  
