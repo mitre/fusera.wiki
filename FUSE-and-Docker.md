@@ -10,9 +10,11 @@ If a user desires to run tools inside a docker container on files inside fusera'
 
 Fusera has its first docker image on Docker Cloud! You can find it [here](https://cloud.docker.com/swarm/fusera/repository/docker/fusera/fusera/general).  
 
-Since fusera needs access to the FUSE device and docker containers provide no access to any such device by default, the incantation to get everything running can be a lot to take in:
-`docker run --rm -it --cap-add SYS_ADMIN --device /dev/fuse fusera`
+Since fusera needs access to the FUSE device and docker containers provide no access to any such device by default, the incantation to get everything running can be a lot to take in:  
+```
+sudo docker run --rm -it --privileged --cap-add SYS_ADMIN --cap-add MKNOD --device /dev/fuse fusera/fusera:alpine
+```
 
 ##### Breakdown
 
-A typical call to start a docker container is `docker run --rm -it fusera`. The `--cap-add SYS_ADMIN` provides permissions the container needs in order to use the FUSE device. The `--device /dev/fuse` adds the host's FUSE device to the container.  
+A typical call to start a docker container is `docker run --rm -it fusera`. The `--privileged`, `--cap-add SYS_ADMIN`, and `--cap-add MKNOD` provide permissions the container needs in order to use the FUSE device. The `--device /dev/fuse` adds the host's FUSE device to the container.  
