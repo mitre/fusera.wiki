@@ -8,7 +8,7 @@ If a user desires to run tools inside a docker container on files inside fusera'
 
 ### Fusera Docker Images
 
-Fusera has its first docker image on Docker Cloud! You can find it [here](: https://hub.docker.com/r/fusera/fusera/).  
+Fusera has its first docker image on Docker Cloud! You can find it [here]( https://hub.docker.com/r/fusera/fusera/).  
 
 Since fusera needs access to the FUSE device and docker containers provide no access to any such device by default, the incantation to get everything running can be a lot to take in:  
 ```
