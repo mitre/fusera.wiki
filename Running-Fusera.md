@@ -16,7 +16,7 @@ Flags:
   -d, --debug   Enable debug output.
   -h, --help    help for fusera
 
-Use "fusera [command] --help" for more information about a command.
+Use "fusera help [command]" for more information about a command.
 ```
 
 The 'mount' command builds a filesystem presenting the files associated with a collection of SRA accession numbers. The 'unmount' command tears down a fusera-created filesystem, and terminates the associated fusera invocation. 
@@ -28,7 +28,9 @@ Usage:
   fusera mount [flags] /path/to/mountpoint
 
 Flags:
-  -a, --accession string   A list of accessions to mount or path to cart file. ["SRR123,SRR456" | local/cart/file | https://<bucket>.<region>.s3.amazonaws.com/<cart/file>].
+  -a, --accession string   A list of accessions to mount or path to accession file.
+                           EXAMPLES: ["SRR123,SRR456" | local/accession/file | https://<bucket>.<region>.s3.amazonaws.com/<accession/file>]
+                           NOTE: If using an s3 url, the proper aws credentials need to be in place on the machine.
                            Environment Variable: [$DBGAP_ACCESSION]
       --aws-batch int      ADVANCED: Adjust the amount of accessions put in one request to the SDL API when using an AWS location.
                            Environment Variable: [$DBGAP_AWS-BATCH] (default 50)
@@ -36,14 +38,20 @@ Flags:
                            Environment Variable: [$DBGAP_EAGER]
   -e, --endpoint string    ADVANCED: Change the endpoint used to communicate with SDL API.
                            Environment Variable: [$DBGAP_ENDPOINT] (default "https://www.ncbi.nlm.nih.gov/Traces/sdl/1/retrieve")
-  -f, --filetype string    comma separated list of the only file types to copy.
-                           Environment Varible: [$DBGAP_FILETYPE]
+  -f, --filetype string    A list of the only file types to copy.
+                           EXAMPLES: "cram,crai,bam,bai"
+                           Environment Variable: [$DBGAP_FILETYPE]
       --gcp-batch int      ADVANCED: Adjust the amount of accessions put in one request to the SDL API when using a GCP location.
                            Environment Variable: [$DBGAP_GCP-BATCH] (default 25)
   -h, --help               help for mount
-  -l, --location string    Cloud provider and region where files should be located: [cloud.region].
+  -l, --location string    Cloud provider and region where files should be located.
+                           FORMAT: [cloud.region]
+                           EXAMPLES: [s3.us-east-1 | gs.US]
+                           NOTE: This can be auto-resolved if running on AWS or GCP.
                            Environment Variable: [$DBGAP_LOCATION]
-  -n, --ngc string         A path to an ngc file used to authorize access to accessions in DBGaP: [local/ngc/file | https://<bucket>.<region>.s3.amazonaws.com/<ngc/file>].
+  -n, --ngc string         A path to an ngc file used to authorize access to accessions in dbGaP.
+                           EXAMPLES: [local/ngc/file | https://<bucket>.<region>.s3.amazonaws.com/<ngc/file>]
+                           NOTE: If using an s3 url, the proper aws credentials need to be in place on the machine.
                            Environment Variable: [$DBGAP_NGC]
 
 Global Flags:
