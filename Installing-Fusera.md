@@ -10,7 +10,9 @@ It is recommended to use fusera on Ubuntu, but it can be run on most other forms
 bash <(curl -fsSL https://raw.githubusercontent.com/mitre/fusera/master/install.sh)
 ```
 
-Issues: If you run into issues running this command, they're most likely permission issues. In this case, you might have to run this command as root, or even go to the install script yourself and run each line in the terminal as root.
+#### Issues
+
+If you run into issues running this command, they're most likely permission issues. In this case, you might have to run this command as root, or even go to the install script yourself and run each line in the terminal as root.
 
 # "I'll Do It Myself, Thank You"
 
