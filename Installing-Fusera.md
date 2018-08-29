@@ -6,13 +6,13 @@ The install script downloads the fusera and sracp binaries and installs them und
 
 It is recommended to use fusera on Ubuntu, but it can be run on most other forms of Linux. Some distro's of Linux will require their appropriate fuse utilities to be installed.
 
+Please note that this script will attempt to get super user privileges in order to do some of the necessary commands to install fusera. If it cannot get these privileges due to how your machine is set up, please try to log in as the super user on the machine before running the script. This can be done by running the `sudo su` command. After the script finishes, it is recommended to immediately exit the super user prompt by running the `exit` command. Then fusera should be installed on your machine, which can be validated by running `fusera version`.
+
+If you're paranoid about running a script from the internet that needs super user permissions, feel free to use the link to read the install script yourself and pick it apart manually line by line to install fusera or move on to the DIY section of this article.
+
 ```
 bash <(curl -fsSL https://raw.githubusercontent.com/mitre/fusera/master/install.sh)
 ```
-
-#### Issues
-
-If you run into issues running this command, they're most likely permission issues. In this case, you might have to run this command as root, or even go to the install script yourself and run each line in the terminal as root.
 
 # "I'll Do It Myself, Thank You"
 
